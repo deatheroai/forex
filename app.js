@@ -163,6 +163,9 @@ function summary(s) {
 }
 
 let latestToday = 0;
+// How much less foreign currency each app gave per S$ than the reference rate.
+// One check on 30 Dec 2026 at about 14:31 SGT: YouTrip 124.9, HSBC 123.42, reference 125.14.
+const GAPS = { JPY: { YouTrip: 1 - 124.9 / 125.14, HSBC: 1 - 123.42 / 125.14 } };
 
 async function renderToday() {
   const id = ++latestToday;
@@ -173,7 +176,12 @@ async function renderToday() {
     if (!res.ok) throw new Error(res.status);
     const last = (await res.json())[0];
     if (id !== latestToday) return;
-    box.textContent = `YouTrip estimate: about ${label(convert(last.rate))}${state.dir === 'cost' ? ` for ${units()} ${state.cur}` : ' for S$1'} (from blended reference rates, ${last.date}).`;
+    const gaps = GAPS[state.cur];
+    const show = rate => `${label(convert(rate))}${state.dir === 'cost' ? ` for ${units()} ${state.cur}` : ' for S$1'}`;
+    const lines = gaps
+      ? Object.entries(gaps).map(([name, gap]) => `${name} estimate: about ${show(last.rate * (1 - gap))}`)
+      : [`Reference rate: ${show(last.rate)}. No app estimate for ${state.cur} yet.`];
+    box.textContent = [...lines, `From blended reference rates, ${last.date}.`].join('\n');
   } catch {
     if (id === latestToday) box.textContent = 'Could not load the estimate.';
   }

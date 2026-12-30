@@ -15,6 +15,7 @@ button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:
 button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 a{color:var(--ecb)}
 svg{width:100%;height:auto;touch-action:pan-y;cursor:crosshair;user-select:none}
+#estimate{white-space:pre-line;color:var(--fg)}
 #readout{min-height:1.4em;color:var(--fg)}
 svg text{fill:var(--mute);font-size:18px}
 .card{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
@@ -27,7 +28,7 @@ svg text{fill:var(--mute);font-size:18px}
 <div class="card">
 <b>Today</b>
 <p id="estimate" aria-live="polite"></p>
-<p>Not a YouTrip quote. Check the YouTrip app before you exchange.</p>
+<p>Estimates based on one check on 30 Dec 2026, not quotes. Check the app before you exchange.</p>
 <p><a href="https://www.business.hsbc.com.sg/en-sg/solutions/exchange-rates-and-prime-lending-rates" target="_blank" rel="noopener">See HSBC's indicative rates</a> (business banking page; your app's rate may differ)</p>
 </div>
 <div class="row" id="src"></div>
@@ -39,6 +40,6 @@ svg text{fill:var(--mute);font-size:18px}
 <p>Pinch or scroll to zoom. Drag to move once zoomed.</p>
 <div id="stats" aria-live="polite"></div>
 <p>Reference rates, not money changer or bank prices. Past movement does not predict future rates. Data via Frankfurter.</p>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
