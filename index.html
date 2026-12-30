@@ -13,8 +13,9 @@ p{color:var(--mute);margin:4px 0}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--fg)}
 button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-svg{width:100%;height:auto}
-svg text{fill:var(--mute);font-size:12px}
+svg{width:100%;height:auto;touch-action:pan-y;cursor:crosshair;user-select:none}
+#readout{min-height:1.4em;color:var(--fg)}
+svg text{fill:var(--mute);font-size:18px}
 .card{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 </style>
 </head>
@@ -25,7 +26,10 @@ svg text{fill:var(--mute);font-size:12px}
 <div class="row" id="src"></div>
 <div class="row" id="range"></div>
 <div class="row" id="dir"></div>
+<p id="readout"></p>
 <svg id="chart" viewBox="0 0 600 300" role="img" aria-label="Exchange rate history"></svg>
+<div class="row"><button id="zoomIn">Zoom in</button><button id="zoomOut">Zoom out</button><button id="reset">Reset</button></div>
+<p>Pinch or scroll to zoom. Drag to move once zoomed.</p>
 <div id="stats" aria-live="polite"></div>
 <p>Reference rates, not money changer or bank prices. Past movement does not predict future rates. Data via Frankfurter.</p>
 <script src="app.js"></script>

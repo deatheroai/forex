@@ -13,5 +13,5 @@ Push to GitHub, then turn on GitHub Pages for the main branch.
 
 ## Notes
 - MAS and ECB take their rates at different times of day, so the lines differ slightly.
-- The 5-year view is weekly.
+- Zoom with a pinch, the mouse wheel or the buttons; drag to pan; tap for a day's rate.
 - These are not money changer or bank prices.
