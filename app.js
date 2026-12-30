@@ -169,9 +169,11 @@ async function renderToday() {
   const box = document.getElementById('estimate');
   box.textContent = 'Loading…';
   try {
-    const last = (await load('MAS', state.cur, 30)).at(-1);
+    const res = await fetch(`${API}?base=SGD&quotes=${state.cur}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    const last = (await res.json())[0];
     if (id !== latestToday) return;
-    box.textContent = `YouTrip estimate: about ${label(convert(last.rate))}${state.dir === 'cost' ? ` for ${units()} ${state.cur}` : ' for S$1'} (from MAS, ${last.date}).`;
+    box.textContent = `YouTrip estimate: about ${label(convert(last.rate))}${state.dir === 'cost' ? ` for ${units()} ${state.cur}` : ' for S$1'} (from blended reference rates, ${last.date}).`;
   } catch {
     if (id === latestToday) box.textContent = 'Could not load the estimate.';
   }
