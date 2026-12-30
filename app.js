@@ -162,11 +162,27 @@ function summary(s) {
   return `<div class="card"><b style="color:var(--${s.source.toLowerCase()})">${s.source}</b> ${label(last.v)} on ${last.date}<p>${side} the period average. Low ${label(Math.min(...values))}, high ${label(Math.max(...values))}.</p></div>`;
 }
 
+let latestToday = 0;
+
+async function renderToday() {
+  const id = ++latestToday;
+  const box = document.getElementById('estimate');
+  box.textContent = 'Loading…';
+  try {
+    const last = (await load('MAS', state.cur, 30)).at(-1);
+    if (id !== latestToday) return;
+    box.textContent = `YouTrip estimate: about ${label(convert(last.rate))}${state.dir === 'cost' ? ` for ${units()} ${state.cur}` : ' for S$1'} (from MAS, ${last.date}).`;
+  } catch {
+    if (id === latestToday) box.textContent = 'Could not load the estimate.';
+  }
+}
+
 async function render() {
   const id = ++latestRequest;
   for (const key in options)
     document.getElementById(key).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === String(state[key])));
   document.getElementById('unit').textContent = state.dir === 'cost' ? `Singapore dollars for ${units()} ${state.cur}` : `${state.cur} for 1 Singapore dollar`;
+  renderToday();
   const stats = document.getElementById('stats');
   stats.textContent = 'Loading…';
   setSeries([]);
