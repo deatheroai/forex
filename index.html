@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FX Watch (SGD)</title>
+<style>
+:root{--bg:#fff;--fg:#17202a;--mute:#66707a;--line:#d9dee3;--mas:#c2410c;--ecb:#1d4ed8}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--fg:#e8ebee;--mute:#98a2ac;--line:#2c333a;--mas:#fb923c;--ecb:#60a5fa}}
+body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+p{color:var(--mute);margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--fg)}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+svg{width:100%;height:auto}
+svg text{fill:var(--mute);font-size:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+</style>
+</head>
+<body>
+<h1>FX Watch</h1>
+<p id="unit"></p>
+<div class="row" id="cur"></div>
+<div class="row" id="src"></div>
+<div class="row" id="range"></div>
+<div class="row" id="dir"></div>
+<svg id="chart" viewBox="0 0 600 300" role="img" aria-label="Exchange rate history"></svg>
+<div id="stats" aria-live="polite"></div>
+<p>Reference rates, not money changer or bank prices. Past movement does not predict future rates. Data via Frankfurter.</p>
+<script src="app.js"></script>
+</body>
+</html>
